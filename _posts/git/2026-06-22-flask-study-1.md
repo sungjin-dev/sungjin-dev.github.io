@@ -7,7 +7,7 @@ tags:
   - Flask
   - git
   - gitignored
-  - 가상공산
+  - 가상공간
   - venv
 toc: true
 toc_sticky: true
