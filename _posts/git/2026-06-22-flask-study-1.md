@@ -52,6 +52,7 @@ Mac/Linux: `source venv/bin/activate`
 ```
 # 가상 환경 폴더 제외
 venv/
+.venv/
 
 # 파이썬 캐시 파일 제외
 __pycache__/
@@ -74,7 +75,21 @@ __pycache__/
 # 폴더 통째로 제외 (예: media 폴더나 images 폴더 전체)
 media/
 images/
+
+# OPENAPI KEY 노출 방지
+.env
+.env.*
+!.env.example
 ```
+
+여기서 주의할 점은 가상공간은 자유자재로 작명이 가능하다는 점이다. 
+즉 venv를 주로 쓰긴 하지만 오타로 `vevn` 이런식으로 만들어질 수도 
+본인 이름도 되고 업무관련이든 뭐든 가능하다. 
+**따라서 반드시 본인이 설정한 가상공간 작명대로 넣어야 한다는 점을 명심**하자. 
+
+그리고 LLM RAG작업 등을 하는 경우 `OPEN API KEY`를 사용하게 되는데 
+설사 하드코딩하지 않고 .env 파일에 저장해서 사용하더라도 git에 commit 및 push할 때는 이 내역이 남지 않도록 주의해야 한다. **반드시 .getignore 목록에 담아두자.** 
+
 
 ## 3. 패키지 설치 및 연동 (requirements.txt)
 
