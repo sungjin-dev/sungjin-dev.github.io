@@ -6,6 +6,9 @@ tags:
   - Python
   - Flask
   - git
+  - gitignored
+  - 가상공산
+  - venv
 toc: true
 toc_sticky: true
 --- 
