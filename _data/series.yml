@@ -38,6 +38,12 @@ list:
     url: "/yolo/"              
     accent: "var(--tn-yellow)"
     
+  - title: "LLM RAG 기초분석"
+    meta: "분석 노트"
+    desc: "LLM RAG 구조 및 핵심 개념"
+    url: "/llm/"              
+    accent: "var(--tn-red)"
+    
   - title: "JavaScript 기초분석"
     meta: "분석 노트"
     desc: "면접 단골 주제 및 개념파악"
