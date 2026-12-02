@@ -78,6 +78,7 @@ chips:
   - { label: "SQL", url: "/sql/" }         
   - { label: "Git", url: "/git/" }
   - { label: "Yolo", url: "/yolo/" }
+  - { label: "LLM", url: "/llm/" }
   - { label: "C", url: "/C/" }  
   - { label: "Essay", url: "/essay/" } 
   - { label: "Troubleshooting", url: "/troubleshooting/" } 
