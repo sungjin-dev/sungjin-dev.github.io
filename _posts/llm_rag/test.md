@@ -8,7 +8,7 @@ tags:
   - RAG
 toc: true
 toc_sticky: true
-published:false
+published: false
 --- 
 
 ## 1. LLM과 RAG, LlamaIndex의 역할용어 정의
