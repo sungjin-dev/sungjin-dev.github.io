@@ -13,6 +13,8 @@ sidebar_category:
         url: /flask/
       - title: YOLO
         url: /yolo/
+      - title: LLM
+        url: /llm/
       - title: Java
         url: /java/
       - title: JavaScript
