@@ -454,9 +454,62 @@ RNN은 이전 은닉 상태를 다음 단계로 계속 전달하는데, 학습 �
 이러한 RNN의 문제를 개선하기 위해 `LSTM`과 `GRU` 등장하긴 했으니 획기적으로 문제를 해결하지는 못했다. 
 
 
-### c. 구세주 Attention의 등장 
+### c. 구세주 Transformer의 등장 
 
-여기사 Attention을 이해하기 위한 핵심 질문은 다음과 같다. 
+`Attention Is All You Need` 논문은 현재 ChatGPT와 같은 LLM의 기반이 되는 Transformer 구조를 제안한 대표적인 연구이다. 
+
+논문의 핵심은 다음과 같다. 
+
+기존 자연어 처리 모델들은 문장을 순차적으로 처리하거나 합성곱 연산을 활용하는 구조였다. 
+
+- RNN: 순환 신경망
+- LSTM: 장기 의존성 문제를 개선한 순환 신경망
+- CNN: 합성곱 신경망
+
+논문에서는 이러한 순환 구조와 합성곱 구조를 사용하지 않고 Attention 메커니즘만으로 구성된 `Transformer`를 제안했다.  
+
+
+Transformer의 핵심 구조
+
+<img width="2461" height="1310" alt="2" src="https://github.com/user-attachments/assets/cf6c76fc-7232-4420-8286-5929fe8a818e" />
+
+
+Transformer는 크게 두 부분 나눌 수 있다. 
+
+| 구성 | 역할 |
+| :--- | :--- |
+| **Encoder** | 입력 문맥을 이해하고 표현 |
+| **Decoder** | 문맥을 바탕으로 출력 생성 |
+
+그리고 핵심 구성 요소 중 하나가 바로 `Self-Attention`이다.
+
+**Self-Attention**이란 **하나의 문장 안에서 각 토큰이 다른 토큰들과 어떤 관계를 맺는지 계산하는 방식**을 말한다. 
+
+여기서 중요한 개념이 세 가지를 알아야 한다. 
+
+- **Query(Q)**: 내가 어떤 정보를 찾고 있는가?
+- **Key(K)**: 각 토큰이 어떤 정보를 가지고 있는가?
+-** Value(V)**: 실제로 전달할 정보는 무엇인가?
+  
+이를 통해 Query와 Key의 유사도를 계산하고, 그 결과를 바탕으로 Value에 가중치를 부여해 새로운 표현을 만들어내는 것이다. 
+
+대표적인 수식은 다음과 같아.
+\[
+Attention(Q,K,V)=
+Softmax\left(\frac{QK^T}{\sqrt{d_k}}\right)V
+\]
+
+이런건 우리같은 범인들은 이해하기 어렵다. 직관적인 감각만 얻고 지나가자. 
+
+1. Query와 Key를 비교한다.
+2. 비교 결과를 확률 형태의 가중치로 변환한다.
+3. 가중치를 Value에 적용한다.
+4. 다른 토큰의 정보를 반영한 새로운 표현을 만든다.
+   
+이것이 Self-Attention의 기본 원리다.
+
+
+여기서 Attention을 이해하기 위한 핵심 질문은 다음과 같다. 
 
 "문장을 이해할 때 모든 단어를 동일하게 취급해야 할까?"
 
@@ -487,6 +540,7 @@ RNN은 이전 은닉 상태를 다음 단계로 계속 전달하는데, 학습 �
 | **핵심 원리** | 출현 빈도와 확률 | 가중치와 벡터 연산 |
 | **학습 방식** | 통계적 확률 추정 | 신경망 학습 |
 | **특징** | 구조가 단순함 | 문맥에 따라 관계가 달라짐 |
+
 
 
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" width="100%" style="max-width: 720px; font-family: -apple-system, BlinkMacSystemFont, 'Malgun Gothic', '맑은 고딕', sans-serif; display: block;">
