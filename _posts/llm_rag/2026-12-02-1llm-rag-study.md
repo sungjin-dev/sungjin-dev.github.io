@@ -111,7 +111,7 @@ Bigram은 바로 앞의 한 단어만 참고한다.
 하지만 바로 앞 단어만 참고하는 Bigram은 이러한 관계를 파악하기 어렵다. 
 
 
-## 4. Attention은 무엇일까?
+## 2. Attention은 무엇일까?
 
 2017년에 Attention is All You Need라는 논문이 발표된다. 
 
@@ -129,7 +129,9 @@ Bigram은 바로 앞의 한 단어만 참고한다.
 
 논문 이전의 언어 처리 모델은 단어를 순서대로 읽는 `순환 신경망(RNN)`이 주류였다. 사람이 한 단어씩 읽어내려가는 것과 흡사하다. 
 EBS영상을 보면 가을이 와서 단풍이 물들자 `은행을 털었다`를 기존의 방식으로는 BANK 즉 은행을 도둑질했다라고 예측하는 문제를 지적한다. 
-그래서 가을이 와서 단풍이 물들자 은행에 가서 돈을 훔친 문장이 되어버린다. 문맥적으로 불가능한건 아니지만 일반적이고 정확한 유추는 아니다. 
+
+우리야 "아 가을이 와서 은행나무 은행을 터는가 보다"라고 쉽게 유추할 수 있다. 
+하지만 기존방식으로는 가을이 와서 단풍이 물들자 은행에 가서 돈을 훔친 이야기로 전락해 버린다. 문맥적으로 불가능한건 아니지만 일반적이고 정확한 유추는 아니다. 
 
 즉 이렇게 하나씩 하나씩 인덱스를 매겨가면서 리스트안에 나눠진 문자열을 읽어내려가는데 문제는 글이 너무 길어지게 되면 이전에 읽었는 정보를 잊어버린다는 거다.
 
@@ -477,6 +479,8 @@ Softmax\left(\frac{QK^T}{\sqrt{d_k}}\right)V
 <img width="1290" height="860" alt="1" src="https://github.com/user-attachments/assets/2cd897d1-801b-491b-9fc0-1e13af9580f5" />
 
 
+참고 1 
+
 | 구분 | N-gram / Bigram | Attention |
 | :--- | :--- | :--- |
 | **접근 방식** | 연속된 단어 조합 | 단어 간 관련도 계산 |
@@ -486,6 +490,7 @@ Softmax\left(\frac{QK^T}{\sqrt{d_k}}\right)V
 | **특징** | 구조가 단순함 | 문맥에 따라 관계가 달라짐 |
 
 
+참고 2
 
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" width="100%" style="max-width: 720px; font-family: -apple-system, BlinkMacSystemFont, 'Malgun Gothic', '맑은 고딕', sans-serif; display: block;">
   <!-- 전체 배경 카드 -->
