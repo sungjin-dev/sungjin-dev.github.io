@@ -25,6 +25,8 @@ sidebar_category:
         url: /c/
       - title: SQL
         url: /sql/
+      - title: WEB
+        url: /web/
         children:
           - title: 오답노트 1권
             url: /sql/wrong-note-part1/
