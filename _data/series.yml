@@ -85,6 +85,7 @@ chips:
   - { label: "Git", url: "/git/" }
   - { label: "Yolo", url: "/yolo/" }
   - { label: "LLM", url: "/llm/" }
+  - { label: "Web", url: "/web/" }
   - { label: "C", url: "/C/" }  
   - { label: "Essay", url: "/essay/" } 
   - { label: "Troubleshooting", url: "/troubleshooting/" } 
