@@ -49,6 +49,12 @@ list:
     desc: "면접 단골 주제 및 개념파악"
     url: "/javascript/"              
     accent: "var(--tn-yellow)"
+    
+  - title: "Web Server Backend 공부"
+    meta: "분석 노트"
+    desc: "HTTP · Servlet · JSP · MVC"
+    url: "/web/"              
+    accent: "var(--tn-green)"
 
   - title: "필기노트 전체보기"
     meta: "전체 글"
