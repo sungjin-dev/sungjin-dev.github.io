@@ -1,7 +1,7 @@
 ---
-title: "[Part 1] LLM + RAG 기초 공부"
-excerpt: "머신러닝과의 유사점을 바탕으로"
-categories: yolo
+title: "[Part 2] LLM + RAG 기초 공부2"
+excerpt: "사내규정 예시를 통한 LLM RAG 공부"
+categories: llm
 tags:
   - Python
   - LLM
