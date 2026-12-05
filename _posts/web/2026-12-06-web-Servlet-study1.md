@@ -13,7 +13,7 @@ tags:
   - Lifecycle
   - 서블릿 컨테이너
   - 환경변수
-  - @WebServlet
+  - WebServlet
   - 어노테이션
 toc: true
 toc_sticky: true
