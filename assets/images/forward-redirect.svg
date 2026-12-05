@@ -1,0 +1,58 @@
+<svg viewBox="0 0 680 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="forward와 redirect의 요청 흐름 비교">
+<style>
+  :root{--tx:#2c2c2a;--gf:#f1efe8;--gs:#b4b2a9;--ef:#e1f5ee;--es:#1d9e75;--et:#085041;--cf:#faece7;--cs:#d85a30;--ct:#712b13;--ln:#888780}
+  @media (prefers-color-scheme:dark){
+    :root{--tx:#e8e6dc;--gf:#2c2c2a;--gs:#5f5e5a;--ef:#04342c;--es:#5dcaa5;--et:#9fe1cb;--cf:#4a1b0c;--cs:#f0997b;--ct:#f5c4b3;--ln:#888780}
+  }
+  text{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:12px;fill:var(--tx)}
+  .t{font-size:13.5px;font-weight:600}
+  .nm{font-weight:600}
+  .gray{fill:var(--gf);stroke:var(--gs);stroke-width:1}
+  .pg{fill:var(--ef);stroke:var(--es);stroke-width:1}
+  .pc{fill:var(--cf);stroke:var(--cs);stroke-width:1}
+  .et{fill:var(--et)} .ct{fill:var(--ct)}
+  .ln{stroke:var(--ln);stroke-width:1.2;fill:none}
+  .dl{stroke:var(--ln);stroke-width:1;stroke-dasharray:3 3;fill:none}
+  .ah{fill:var(--ln)}
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="ah"/></marker>
+</defs>
+
+<!-- Left panel: forward -->
+<rect x="0" y="0" width="330" height="292" rx="8" class="pg"/>
+<text x="165" y="26" text-anchor="middle" class="t et">forward · render_template</text>
+<rect x="10" y="42" width="80" height="26" rx="5" class="gray"/>
+<text x="50" y="59" text-anchor="middle" class="nm">브라우저</text>
+<rect x="230" y="42" width="80" height="26" rx="5" class="gray"/>
+<text x="270" y="59" text-anchor="middle" class="nm">서버</text>
+<path d="M50 68 L50 250" class="dl"/>
+<path d="M270 68 L270 250" class="dl"/>
+<text x="160" y="92" text-anchor="middle">GET /profile</text>
+<path d="M54 100 L266 100" class="ln" marker-end="url(#a)"/>
+<rect x="170" y="116" width="140" height="44" rx="5" class="gray"/>
+<text x="240" y="134" text-anchor="middle" class="nm">서버 내부 전달</text>
+<text x="240" y="151" text-anchor="middle">Servlet → JSP</text>
+<text x="160" y="192" text-anchor="middle">200 + HTML</text>
+<path d="M266 200 L54 200" class="ln" marker-end="url(#a)"/>
+<text x="165" y="272" text-anchor="middle" class="et">요청 1회 · URL 유지 · request 공유</text>
+
+<!-- Right panel: redirect -->
+<rect x="350" y="0" width="330" height="292" rx="8" class="pc"/>
+<text x="515" y="26" text-anchor="middle" class="t ct">redirect</text>
+<rect x="360" y="42" width="80" height="26" rx="5" class="gray"/>
+<text x="400" y="59" text-anchor="middle" class="nm">브라우저</text>
+<rect x="580" y="42" width="80" height="26" rx="5" class="gray"/>
+<text x="620" y="59" text-anchor="middle" class="nm">서버</text>
+<path d="M400 68 L400 250" class="dl"/>
+<path d="M620 68 L620 250" class="dl"/>
+<text x="510" y="92" text-anchor="middle">POST /login</text>
+<path d="M404 100 L616 100" class="ln" marker-end="url(#a)"/>
+<text x="510" y="132" text-anchor="middle">302 Location: /home</text>
+<path d="M616 140 L404 140" class="ln" marker-end="url(#a)"/>
+<text x="510" y="172" text-anchor="middle">GET /home</text>
+<path d="M404 180 L616 180" class="ln" marker-end="url(#a)"/>
+<text x="510" y="212" text-anchor="middle">200 + HTML</text>
+<path d="M616 220 L404 220" class="ln" marker-end="url(#a)"/>
+<text x="515" y="272" text-anchor="middle" class="ct">요청 2회 · URL 변경 · request 새로 생성</text>
+</svg>

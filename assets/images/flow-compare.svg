@@ -1,0 +1,72 @@
+<svg viewBox="0 0 680 210" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flask와 Servlet/JSP의 요청 처리 흐름 비교">
+<style>
+  :root{--tx:#2c2c2a;--gf:#f1efe8;--gs:#b4b2a9;--ef:#e1f5ee;--es:#1d9e75;--et:#085041;--cf:#faece7;--cs:#d85a30;--ct:#712b13;--ln:#888780}
+  @media (prefers-color-scheme:dark){
+    :root{--tx:#e8e6dc;--gf:#2c2c2a;--gs:#5f5e5a;--ef:#04342c;--es:#5dcaa5;--et:#9fe1cb;--cf:#4a1b0c;--cs:#f0997b;--ct:#f5c4b3;--ln:#888780}
+  }
+  text{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:12px;fill:var(--tx)}
+  .nm{font-weight:600}
+  .lb{font-weight:600}
+  .gray{fill:var(--gf);stroke:var(--gs);stroke-width:1}
+  .green{fill:var(--ef);stroke:var(--es);stroke-width:1}
+  .coral{fill:var(--cf);stroke:var(--cs);stroke-width:1}
+  .gt{fill:var(--tx)} .et{fill:var(--et)} .ct{fill:var(--ct)}
+  .ln{stroke:var(--ln);stroke-width:1.2;fill:none}
+  .ah{fill:var(--ln)}
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="ah"/></marker>
+</defs>
+
+<!-- Row 1: Python / Flask -->
+<text x="8" y="49" class="lb">Python</text>
+<rect x="80" y="18" width="102" height="52" rx="6" class="gray"/>
+<text x="131" y="40" text-anchor="middle" class="nm gt">브라우저</text>
+<text x="131" y="57" text-anchor="middle" class="gt">클라이언트</text>
+<rect x="202" y="18" width="102" height="52" rx="6" class="gray"/>
+<text x="253" y="40" text-anchor="middle" class="nm gt">WSGI 서버</text>
+<text x="253" y="57" text-anchor="middle" class="gt">Gunicorn 등</text>
+<rect x="324" y="18" width="102" height="52" rx="6" class="green"/>
+<text x="375" y="40" text-anchor="middle" class="nm et">라우팅</text>
+<text x="375" y="57" text-anchor="middle" class="et">@app.route</text>
+<rect x="446" y="18" width="102" height="52" rx="6" class="green"/>
+<text x="497" y="40" text-anchor="middle" class="nm et">뷰 함수</text>
+<text x="497" y="57" text-anchor="middle" class="et">비즈니스 로직</text>
+<rect x="568" y="18" width="102" height="52" rx="6" class="coral"/>
+<text x="619" y="40" text-anchor="middle" class="nm ct">템플릿 렌더링</text>
+<text x="619" y="57" text-anchor="middle" class="ct">Jinja2</text>
+<path d="M183 44 L201 44" class="ln" marker-end="url(#a)"/>
+<path d="M305 44 L323 44" class="ln" marker-end="url(#a)"/>
+<path d="M427 44 L445 44" class="ln" marker-end="url(#a)"/>
+<path d="M549 44 L567 44" class="ln" marker-end="url(#a)"/>
+
+<!-- Row 2: Java / Servlet -->
+<text x="8" y="131" class="lb">Java</text>
+<rect x="80" y="100" width="102" height="52" rx="6" class="gray"/>
+<text x="131" y="122" text-anchor="middle" class="nm gt">브라우저</text>
+<text x="131" y="139" text-anchor="middle" class="gt">클라이언트</text>
+<rect x="202" y="100" width="102" height="52" rx="6" class="gray"/>
+<text x="253" y="122" text-anchor="middle" class="nm gt">Tomcat</text>
+<text x="253" y="139" text-anchor="middle" class="gt">컨테이너</text>
+<rect x="324" y="100" width="102" height="52" rx="6" class="green"/>
+<text x="375" y="122" text-anchor="middle" class="nm et">Servlet</text>
+<text x="375" y="139" text-anchor="middle" class="et">@WebServlet</text>
+<rect x="446" y="100" width="102" height="52" rx="6" class="green"/>
+<text x="497" y="122" text-anchor="middle" class="nm et">doGet·doPost</text>
+<text x="497" y="139" text-anchor="middle" class="et">비즈니스 로직</text>
+<rect x="568" y="100" width="102" height="52" rx="6" class="coral"/>
+<text x="619" y="122" text-anchor="middle" class="nm ct">JSP·EL</text>
+<text x="619" y="139" text-anchor="middle" class="ct">뷰 렌더링</text>
+<path d="M183 126 L201 126" class="ln" marker-end="url(#a)"/>
+<path d="M305 126 L323 126" class="ln" marker-end="url(#a)"/>
+<path d="M427 126 L445 126" class="ln" marker-end="url(#a)"/>
+<path d="M549 126 L567 126" class="ln" marker-end="url(#a)"/>
+
+<!-- Legend -->
+<rect x="80" y="182" width="12" height="12" rx="2" class="gray"/>
+<text x="98" y="192">서버·컨테이너</text>
+<rect x="230" y="182" width="12" height="12" rx="2" class="green"/>
+<text x="248" y="192">개발자가 작성하는 코드</text>
+<rect x="410" y="182" width="12" height="12" rx="2" class="coral"/>
+<text x="428" y="192">화면(응답) 생성</text>
+</svg>
