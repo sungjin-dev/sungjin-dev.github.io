@@ -81,6 +81,7 @@ VScode를 열어 `Community Server Connectors` 확장프로그램을 설치해�
 
 그리고 프로젝트 폴더를 지정하고 나면 터미널이 분주해진다.
 다음과 같이 멈추면 아무거나 누르고 나서 y or Y를 누르면 된다. 
+<br>
 <img width="344" height="139" alt="image" src="https://github.com/user-attachments/assets/f6c3c7b5-4217-4b89-9c5a-3f87701eab1a" />
 
 그러면 하위 폴더에 다음과 같은 파일들이 생겨난다. 
