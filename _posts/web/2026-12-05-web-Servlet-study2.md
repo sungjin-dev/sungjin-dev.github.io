@@ -25,7 +25,7 @@ toc_sticky: true
 본인용도에 맞게 설치하면 된다. 참고로 JDK 21의 장점은 가상 스레드를 통한 높은 동시성 처리와 LTS 버전 안정성이 뛰어나다.<br> 
 <br>
 설치 이후에는 반드시 시스템 환경변수를 등록해야한다. 
-<br>
+<br><br>
 먼저 시스템 변수에 추가해주고
 
 <img width="460" height="131" alt="image" src="https://github.com/user-attachments/assets/8e1d507a-8f54-4b74-9972-44d9854ac831" />
