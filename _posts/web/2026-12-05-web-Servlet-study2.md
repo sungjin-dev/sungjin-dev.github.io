@@ -21,10 +21,11 @@ toc_sticky: true
 
 ## 1. 필수 파일 설치 및 시스템 환경변수 추가하기
 
-일단 `JDK-21`과 `Maven 3.10.2`, `Tomcat` 최신버전인 11.0.29을 다운받아 C드라이브에 설치해보자. JDK같은 경우에는 25도 있고 27도 있다. 본인용도에 맞게 설치하면 된다. 참고로 JDK 21의 장점은 가상 스레드를 통한 높은 동시성 처리와 LTS 버전 안정성이 뛰어나다. 
-
+일단 `JDK-21`과 `Maven 3.10.2`, `Tomcat` 최신버전인 11.0.29을 다운받아 C드라이브에 설치해보자. JDK같은 경우에는 25도 있고 27도 있다.<br> 
+본인용도에 맞게 설치하면 된다. 참고로 JDK 21의 장점은 가상 스레드를 통한 높은 동시성 처리와 LTS 버전 안정성이 뛰어나다.<br> 
+<br>
 설치 이후에는 반드시 시스템 환경변수를 등록해야한다. 
-
+<br>
 먼저 시스템 변수에 추가해주고
 
 <img width="460" height="131" alt="image" src="https://github.com/user-attachments/assets/8e1d507a-8f54-4b74-9972-44d9854ac831" />
@@ -42,7 +43,7 @@ C:\Program Files\Eclipse Adoptium\jdk-21.0.13.9-hotspot\bin
 ## 2. Vscode 작업
 
 그다음은 간단하다. 
-
+<br>
 VScode를 열어 `Community Server Connectors` 확장프로그램을 설치해준다. 
 
 <img width="490" height="152" alt="image" src="https://github.com/user-attachments/assets/39894add-887b-417b-bb2b-8e941916b3ba" />
@@ -74,12 +75,13 @@ VScode를 열어 `Community Server Connectors` 확장프로그램을 설치해�
 
 여기서 Maven 자동화빌드 도구가 쓰인다. 
 
- 1. VS Code에서 Ctrl + Shift + P를 누르고 maven을 검색기에 입력한다.
- 2. 그러면 Maven New Project를 클릭한다.
- 3. maven archetype webapps를 누른다    
+ 1. VS Code에서 Ctrl + Shift + P를 누르고 maven을 검색기에 입력한다.<br>
+ 2. 그러면 Maven New Project를 클릭한다.<br>
+ 3. maven archetype webapps를 누른다.<br>
+    
  <img width="952" height="595" alt="5" src="https://github.com/user-attachments/assets/e3533aaa-c915-4009-9f1b-2a1a2fb5803e" />
 
-그리고 프로젝트 폴더를 지정하고 나면 터미널이 분주해진다.
+그리고 프로젝트 폴더를 지정하고 나면 터미널이 분주해진다.<br>
 다음과 같이 멈추면 아무거나 누르고 나서 y or Y를 누르면 된다. 
 <br>
 <img width="344" height="139" alt="image" src="https://github.com/user-attachments/assets/f6c3c7b5-4217-4b89-9c5a-3f87701eab1a" />
@@ -110,9 +112,8 @@ https://mvnrepository.com/에 들어가서 Jakarta를 치고  `Jakarta Servlet A
 
 ## 4. Servlet 클래스 만들기
 
-서블릿 은 HttpServlet 을 상속해 doGet · doPost 에서 요청을 읽고 응답을 쓰는 자바 클래스이다. 정적 HTML
-과 달리 요청이 올 때마다 응답을 새로 만든다. 
-
+서블릿 은 HttpServlet 을 상속해 doGet · doPost 에서 요청을 읽고 응답을 쓰는 자바 클래스이다. 정적 HTML과 달리 요청이 올 때마다 응답을 새로 만든다. 
+<br>
 먼저 src\main 하위 폴더로 java폴더를 만들고 그곳에 서블릿 클래스 코드를 작성해서 넣어준다. 
 
 ### 1. HelloServlet
@@ -146,9 +147,9 @@ public class HelloServlet extends HttpServlet {
     }
 }
 ```
-**알아둘점** 
+**알아둘점**<br> 
 1) `@WebServlet("/hello")` 을 클래스에 붙이면 /컨텍스트/hello 요청이 위 서블릿으로 온다.
-   
+<br>  
 2) 응답을 쓰기 전에 response.setContentType("text/html; charset=UTF-8") 로 형식과 문자 인코딩을 정한다. 즉 이미 전달받은 응답 객체(HttpServletResponse)에 응답 정보를 설정한 후 클라이언트로 전송하는 것이다. 그다음 getWriter()로 HTML을 출력하게 된다. 
 
 
@@ -198,10 +199,10 @@ public class GreetServerlet extends HttpServlet{
     
 }
 ```
-**알아둘점** 
-1) 요청 파라미터 는 URL의 ?name=값 (GET)이나 폼 본문(POST)으로 오는 이름=값 쌍이다. 서블릿은 request.getParameter("name") 으로 읽고, 없으면 null 을 받는다.
-2) 값이 없을 때( null 또는 빈 문자열)를 먼저 처리하고 기본값을 설정한다. 예: '손님'
-3) URL에 한글을 넣을 때는 퍼센트 인코딩된 값( %ED%99%8D… )으로 보낸다. 
+**알아둘점**<br> 
+1) 요청 파라미터 는 URL의 ?name=값 (GET)이나 폼 본문(POST)으로 오는 이름=값 쌍이다. 서블릿은 request.getParameter("name") 으로 읽고, 없으면 null 을 받는다.<br>
+2) 값이 없을 때( null 또는 빈 문자열)를 먼저 처리하고 기본값을 설정한다. 예: '손님'<br>
+3) URL에 한글을 넣을 때는 퍼센트 인코딩된 값( %ED%99%8D… )으로 보낸다.<br> 
 
 파일루트 점검 및 확인해보기
 <img width="141" height="167" alt="image" src="https://github.com/user-attachments/assets/55585826-6151-44e7-a5fd-e27bc6394705" />
@@ -210,8 +211,8 @@ public class GreetServerlet extends HttpServlet{
 
 ## 5. 폼에서 서블릿으로 — GET과 POST
 
-HTML <form> 의 action 은 보낼 주소, method 는 GET or POST다. GET은 값을 URL에, POST는 요청 본문에 한다. 
-정적 파일(html,css,js)들은 src/main/webapp에 두자.
+HTML <form> 의 action 은 보낼 주소, method 는 GET or POST다. GET은 값을 URL에, POST는 요청 본문에 한다.<br> 
+정적 파일(html,css,js)들은 src/main/webapp에 두자.<br>
 
 ### 1. form.html
 
@@ -259,10 +260,10 @@ HTML <form> 의 action 은 보낼 주소, method 는 GET or POST다. GET은 값�
 </html>
 ```
 
-**알아둘점** 
-1) GET 폼을 보내면 주소창에 greet?name=강지영이 보인다. 
-2) 서블릿은 doGet과 doPost를 따로 받는다. 처리 내용이 같으면 공통 메서드를 만들어 둘 다 호출한다.
-3) POST 본문의 한글은 request.setCharacterEncoding("UTF-8") 을 첫 getParameter 전에 호출해야 정확히 읽는다.
+**알아둘점**<br> 
+1) GET 폼을 보내면 주소창에 greet?name=강지영이 보인다.<br> 
+2) 서블릿은 doGet과 doPost를 따로 받는다. 처리 내용이 같으면 공통 메서드를 만들어 둘 다 호출한다.<br>
+3) POST 본문의 한글은 request.setCharacterEncoding("UTF-8") 을 첫 getParameter 전에 호출해야 정확히 읽는다.<br>
 
    
 ### 3. LifeCycleServlet
@@ -305,10 +306,10 @@ public class LifeCycleServlet extends HttpServlet{
     }
 }
 ```
-이 부분은 다음 글에서 설명할 예정이다. 
-간략하게만 설명해보자면, 서블릿 컨테이너는 서블릿 객체를 딱 하나만 만들어 계속 사용한다. 생성자 → init() 은 처음 한 번, service() (→ doGet 등)
-는 요청마다, destroy() 는 서블릿을 내릴 때 한 번 호출된다.
-위 코드는 서블릿 컨테이너 생명주기를 확인해볼 수 있는 코드이다. 
+이 부분은 다음 글에서 설명할 예정이다.<br> 
+간략하게만 설명해보자면, 서블릿 컨테이너는 서블릿 객체를 딱 하나만 만들어 계속 사용한다.<br> 
+생성자 → init() 은 처음 한 번, service() (→ doGet 등)는 요청마다, destroy() 는 서블릿을 내릴 때 한 번 호출된다.<br>
+위 코드는 서블릿 컨테이너 생명주기를 확인해볼 수 있는 코드이다.<br> 
 
 ```mermaid
 flowchart LR
@@ -327,29 +328,29 @@ flowchart LR
 
 ## 6 . Maven 자동화빌드 도구 연동하기
 
-모든 코드 작업이 완료되면 탐색기 하단 메이븐 부분에 프로젝트 부분을 오른쪽 클릭해서 `Run Maven Commands`를 누르고 
-Clean -> compile -> package를 차례로 누른다. 
+모든 코드 작업이 완료되면 탐색기 하단 메이븐 부분에 프로젝트 부분을 오른쪽 클릭해서 `Run Maven Commands`를 누르고, <br>
+Clean -> compile -> package를 차례로 누른다.<br> 
 
 <img width="572" height="293" alt="image" src="https://github.com/user-attachments/assets/66a5f25d-aba5-47d7-895c-e864b2570440" />
 
-당연하지만 코드 에러, 오타 등 컴파일 시 오류 내용들은 터미널에 표시된다. 혹시라도 문제가 발생하면 설명대로 하나씩 해결하면 된다. 
+당연하지만 코드 에러, 오타 등 컴파일 시 오류 내용들은 터미널에 표시된다. 혹시라도 문제가 발생하면 설명대로 하나씩 해결하면 된다.<br> 
 
-모두 완벽하게 처리하고 나면 target에 `demo.war` 패키지 파일이 생성된다. (demo는 기본이고 따로 개인적으로 작명 가능하다. )
+모두 완벽하게 처리하고 나면 target에 `demo.war` 패키지 파일이 생성된다. (demo는 기본이고 따로 개인적으로 작명 가능하다. )<br>
 
-이 `demo.war` 파일을 Tomcat이 설치된 경로에 가서 webapps 폴더에 복사해서 집어넣으면 끝이다. 
+이 `demo.war` 파일을 Tomcat이 설치된 경로에 가서 webapps 폴더에 복사해서 집어넣으면 끝이다.<br>
 
 <img width="386" height="182" alt="image" src="https://github.com/user-attachments/assets/a3424003-0c51-495b-b04b-8bb5bc9fd44c" />
 
 
-이후 `127.0.0.1:8080/demo/` 이렇게 열어주면 된다.  
+이후 `127.0.0.1:8080/demo/` 이렇게 열어주면 된다.<br>  
 
-`http://127.0.0.1:8080/demo/life` 여기로 가면 새로고침해도 호출횟수만 올라가는 것을 확인할 수 있다. 
+`http://127.0.0.1:8080/demo/life` 여기로 가면 새로고침해도 호출횟수만 올라가는 것을 확인할 수 있다.<br> 
 
 <img width="293" height="134" alt="image" src="https://github.com/user-attachments/assets/5d065c65-11cc-4352-baea-c5050a82d17f" />
-
+<br>
 즉 **브라우저에서 새로고침할 때마다 서블릿 객체가 새로 만들어지는 것이 아니다. 하나의 서블릿 객체가 생성된 후 여러 HTTP 요청을 계속 처리한다.**
 
 이것이 바로 서블릿 생명주기(Lifecycle)의 핵심!
 
-
+<br>
 오늘은 정말 간단하게 웹 서버 및 백엔드 기초에 대해서 알아보았다. 이제 여기서 더 복잡해질 뿐 위 기본틀은 늘 유지된다. 
