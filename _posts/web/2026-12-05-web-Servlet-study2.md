@@ -34,9 +34,9 @@ toc_sticky: true
 
 <img width="367" height="402" alt="image" src="https://github.com/user-attachments/assets/74a850f9-0c80-44e5-8119-68d8af35110e" />
 
->C:\Program Files\Eclipse Adoptium\jdk-21.0.13.9-hotspot\bin
+C:\Program Files\Eclipse Adoptium\jdk-21.0.13.9-hotspot\bin
 <br>
->%JAVA_HOME%\bin
+%JAVA_HOME%\bin
 <br>
 요것만 추가해주면 된다. 
 
