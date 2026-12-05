@@ -344,7 +344,7 @@ Clean -> compile -> package를 차례로 누른다.<br>
 
 이후 `127.0.0.1:8080/demo/` 이렇게 열어주면 된다.<br>  
 
-`http://127.0.0.1:8080/demo/life` 여기로 가면 새로고침해도 호출횟수만 올라가는 것을 확인할 수 있다.<br> 
+`http://127.0.0.1:8080/demo/life` 여기로 가면 새로고침해도 호출횟수만 올라가는 것을 확인할 수 있다. `@WebServlet("/life")` <br> 
 
 <img width="293" height="134" alt="image" src="https://github.com/user-attachments/assets/5d065c65-11cc-4352-baea-c5050a82d17f" />
 <br>
