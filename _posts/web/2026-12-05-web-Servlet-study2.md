@@ -54,6 +54,7 @@ VScode를 열어 `Community Server Connectors` 확장프로그램을 설치해�
 그러면 기존에 Tomcat을 다운 받았기 때문에 `No, use server on disk`누르고 Tomcat설치한 폴더로 경로를 지정만 해주면 끝난다. 
 
 <img width="226" height="65" alt="image" src="https://github.com/user-attachments/assets/2bf6a5a3-ba8f-45ef-96b6-58c97ea32cd3" />
+<br>
 완료하고 나면 Community Server Connectors 밑에 귀여운 Tomcat 고양이가 생겨난다. 
 
 우클릭하고 Server Start를 누르면 
