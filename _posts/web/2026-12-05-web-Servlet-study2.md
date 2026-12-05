@@ -326,7 +326,7 @@ flowchart LR
     A ==> B ==> C ==> D   
   ```
 
-## 6 . Maven 자동화빌드 도구 연동하기
+## 6 . Java, Maven, Tomcat 연동하기
 
 모든 코드 작업이 완료되면 탐색기 하단 메이븐 부분에 프로젝트 부분을 오른쪽 클릭해서 `Run Maven Commands`를 누르고, <br>
 Clean -> compile -> package를 차례로 누른다.<br> 
