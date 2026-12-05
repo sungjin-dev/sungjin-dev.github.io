@@ -29,7 +29,7 @@ toc_sticky: true
 먼저 시스템 변수에 추가해주고
 
 <img width="460" height="131" alt="image" src="https://github.com/user-attachments/assets/8e1d507a-8f54-4b74-9972-44d9854ac831" />
-
+<br>
 그다음 Path를 클릭해서
 
 <img width="367" height="402" alt="image" src="https://github.com/user-attachments/assets/74a850f9-0c80-44e5-8119-68d8af35110e" />
