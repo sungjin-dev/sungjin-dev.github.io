@@ -46,7 +46,7 @@ SQL이 뭔지도 모른채로 멋모르고 SQL 공식문제집(일명 노랭이)
 
 주의할 점은 기본키에 내재된 NOT NULL 속성은 승계되지 않는다. 진짜 딱 `NOT NULL` 이렇게 명시해서 만든 속성만 승계되는거다.  
 
-<img width="589" height="356" alt="SQL1" src="https://github.com/user-attachments/assets/bbe27cb2-7029-4fdf-8b5b-46cce11d18a2" />
+<img width="500" height="300" alt="SQL1" src="https://github.com/user-attachments/assets/bbe27cb2-7029-4fdf-8b5b-46cce11d18a2" />
 
 이것도 직접해보면 기억에 오래남지만 막상 문제를 보면 헷갈릴 수 있다. 정말 중요한 개념이니 반드시 숙지하길 바란다. 
 
