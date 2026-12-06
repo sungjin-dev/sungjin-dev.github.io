@@ -173,7 +173,7 @@ D.DEPTNO = 10 : NULL로 확장된 행까지 WHERE 조건에서 제거
 
 
 첫번째는 다음과 같이 나타낼 수 있고, 
-```
+```sql
 SELECT *
 FROM EMP_TEST E
 LEFT JOIN DEPT_TEST D
@@ -182,7 +182,7 @@ LEFT JOIN DEPT_TEST D
 ```
 
 두번째는 이렇게 표현가능하다. 
-```
+```sql
 SELECT *
 FROM EMP_TEST E
 LEFT JOIN DEPT_TEST D
