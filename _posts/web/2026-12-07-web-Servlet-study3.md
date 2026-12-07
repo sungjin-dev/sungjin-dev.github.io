@@ -5,16 +5,14 @@ categories: web
 tags:
   - JDK
   - Tomcat
-  - Maven
+  - 동시성
   - Java
   - Servlet
-  - JSP
-  - pom.xml
-  - Lifecycle
+  - 싱글톤
   - 서블릿 컨테이너
-  - 환경변수
+  - 서블릿 객체
   - WebServlet
-  - 어노테이션
+  - 로드 밸런싱
 toc: true
 toc_sticky: true
 ---
