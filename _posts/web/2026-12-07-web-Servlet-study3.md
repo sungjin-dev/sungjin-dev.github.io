@@ -1,0 +1,279 @@
+---
+title: "[Web]서블릿 컨테이너"
+excerpt: "서블릿의 동시성(Concurrency)"
+categories: web
+tags:
+  - JDK
+  - Tomcat
+  - Maven
+  - Java
+  - Servlet
+  - JSP
+  - pom.xml
+  - Lifecycle
+  - 서블릿 컨테이너
+  - 환경변수
+  - WebServlet
+  - 어노테이션
+toc: true
+toc_sticky: true
+---
+
+## 1. 서블릿 컨테이너 구조 
+
+`서블릿의 동시성(Concurrency)`을 이해하려면 **프로세스**, **스레드**, **서블릿 객체**의 관계를 분리해서 다뤄야한다. 
+
+우선 `서블릿 컨테이너(Apache Tomcat)`는 기본적으로 클래스(설계도)당 하나의 인스턴스(서블릿 객체)만 생성하고 관리한다. 
+
+그리고 **스레드**는 서블릿 객체마다 할당되는 것이 아니라, **클라이언트의 요청을 처리하기 위해 할당**된다. 그리고 **여러 스레드가 동일한 서블릿 객체를 동시에 사용**한다.
+
+
+예시로 클라이언트 3명이 동시에 /hello에 요청했다고 가정해보면,
+
+```java
+@WebServlet("/hello")
+public class HelloServlet extends HttpServlet {
+
+    @Override
+    protected void doGet(
+        HttpServletRequest request,
+        HttpServletResponse response
+    ) {
+        System.out.println("Hello 요청 처리");
+    }
+}
+```
+
+
+```mermaid
+flowchart TB
+    subgraph JVM["Tomcat 프로세스 (JVM)<br/>서블릿 컨테이너 및 스레드 풀 관리"]
+        direction TB
+
+        subgraph TP["스레드 풀"]
+            direction LR
+            T1["Thread 1<br/>요청 A"]
+            T2["Thread 2<br/>요청 B"]
+            T3["Thread 3<br/>요청 C"]
+        end
+
+        S1["HelloServlet 객체 1개<br/>동일한 객체를 세 스레드가 함께 사용"]
+
+        TP --> S1
+    end
+
+    style JVM fill:#eef3fc,stroke:#cbd5e1,stroke-width:1.5px,color:#0f172a
+    style TP fill:#f8fafc,stroke:#cbd5e1,stroke-width:1.5px,color:#0f172a
+    style T1 fill:#e8f8ef,stroke:#bbf7d0,stroke-width:1px,color:#0f172a
+    style T2 fill:#e8f8ef,stroke:#bbf7d0,stroke-width:1px,color:#0f172a
+    style T3 fill:#e8f8ef,stroke:#bbf7d0,stroke-width:1px,color:#0f172a
+    style S1 fill:#fdf2e2,stroke:#fde68a,stroke-width:1px,color:#0f172a
+```
+
+즉, **서블릿 객체는 요청마다 새로 생성되지 않는다.**
+
+서블릿 객체는 일반적으로 최초 요청 시 생성된 이후 **재사용**되며, 
+
+HTTP 요청에 따라 여러 스레드가 동일한 서블릿 객체의 service(), doGet(), doPost() 메서드를 동시에 호출할 수 있다.
+
+정리하면 서블릿 컨테이너는 서블릿 인스턴스를 `싱글톤`으로 하나만 생성해 두고, 여러 HTTP 요청이 들어오면 스레드 풀에서 스레드를 꺼내 동시에 실행하는 **멀티스레드 방식으로 동시성을 처리**한다. 
+(개발자가 직접 생성자를 통제해서 만든 싱글톤 객체와는 다른데, 이후 글에서 자세히 다룰 예정이다.) 
+
+물론 요청이 동시에 쇄도할 수도 있는데, Tomcat의 `server.xml`을 보면 다음과 같은 설정을 할 수 있다. 
+
+```xml
+<Connector
+    port="8080"
+    protocol="HTTP/1.1"
+    maxThreads="200"
+    acceptCount="100"
+/>
+```
+
+예를 들어 `maxThreads="200"`이면 해당 커넥터의 요청 처리 스레드 수를 최대 200개로 제한할 수 있다. 
+
+`acceptCount="100"`은 연결 수용 한도를 초과했을 때 대기할 연결의 백로그 크기다. 
+
+이렇게 제한하는 이유는 스레드를 무한정 늘릴 수는 없기 때문이다. **스레드를 늘리는데에는 기회비용이 존재**한다. 
+스레드도 운영체제의 자원을 사용하기 때문이다. 
+
+- 메모리 사용량 증가
+- 스레드 간 문맥 교환(Context Switching) 비용 증가
+- CPU 자원 경쟁
+- DB 커넥션 풀 고갈
+- 응답 지연 증가
+
+
+그래서 **대형 서비스**는 일반적으로 서버 한 대에 모든 요청을 집중시키지 않는다. 
+
+대표적인 방법이 `로드 밸런싱(Load Balancing)`이다. 
+
+```mermaid
+flowchart TB
+    Clients["수많은 클라이언트<br/>동시에 접속하는 사용자"]
+    LB["Load Balancer<br/>요청을 여러 서버로 분산"]
+
+    subgraph Servers["다중 서버 분산 처리 구조"]
+        direction LR
+
+        subgraph ServerA["서버 A"]
+            direction TB
+            A1["Tomcat"]
+            A2["Thread Pool"]
+            A3["Servlet"]
+            A1 --> A2 --> A3
+        end
+
+        subgraph ServerB["서버 B"]
+            direction TB
+            B1["Tomcat"]
+            B2["Thread Pool"]
+            B3["Servlet"]
+            B1 --> B2 --> B3
+        end
+
+        subgraph ServerC["서버 C"]
+            direction TB
+            C1["Tomcat"]
+            C2["Thread Pool"]
+            C3["Servlet"]
+            C1 --> C2 --> C3
+        end
+    end
+
+    Clients --> LB
+    LB --> ServerA
+    LB --> ServerB
+    LB --> ServerC
+
+    style Clients fill:#eef3fc,stroke:#cbd5e1,stroke-width:1.5px,color:#0f172a
+    style LB fill:#f3eefc,stroke:#d8b4fe,stroke-width:1.5px,color:#0f172a
+    style Servers fill:#f8fafc,stroke:#cbd5e1,stroke-width:1.5px,color:#0f172a
+    style ServerA fill:#ffffff,stroke:#cbd5e1,stroke-width:1.5px,color:#0f172a
+    style ServerB fill:#ffffff,stroke:#cbd5e1,stroke-width:1.5px,color:#0f172a
+    style ServerC fill:#ffffff,stroke:#cbd5e1,stroke-width:1.5px,color:#0f172a
+    style A1 fill:#f1f5f9,stroke:#94a3b8,stroke-width:1px,color:#0f172a
+    style A2 fill:#f1f5f9,stroke:#94a3b8,stroke-width:1px,color:#0f172a
+    style A3 fill:#f1f5f9,stroke:#94a3b8,stroke-width:1px,color:#0f172a
+    style B1 fill:#f1f5f9,stroke:#94a3b8,stroke-width:1px,color:#0f172a
+    style B2 fill:#f1f5f9,stroke:#94a3b8,stroke-width:1px,color:#0f172a
+    style B3 fill:#f1f5f9,stroke:#94a3b8,stroke-width:1px,color:#0f172a
+    style C1 fill:#f1f5f9,stroke:#94a3b8,stroke-width:1px,color:#0f172a
+    style C2 fill:#f1f5f9,stroke:#94a3b8,stroke-width:1px,color:#0f172a
+    style C3 fill:#f1f5f9,stroke:#94a3b8,stroke-width:1px,color:#0f172a
+```
+
+- 서버 A: 200개 스레드
+- 서버 B: 200개 스레드
+- 서버 C: 200개 스레드
+- 
+각 서버가 독립적으로 요청을 처리하고 로드 밸런서가 요청을 분산시킨다. 
+
+이렇게 하면 단일 서버가 감당해야 하는 부하를 줄일 수 있다. 일종의 `수평 확장(Scale-out)`이다. 
+
+`Spring WebFlux`나 `Node.js` 같은 기술을 접하면, 적은 수의 스레드로 많은 연결을 처리하는 `비동기·논블로킹 방식`도 가능하다. 
+
+
+## 서블릿 동시성 문제 발생 이유(메모리 구조 차이)
+
+다시 본론으로 돌아와서 
+
+요청마다 달라지는 상태(사용자 이름, 아이디, 주문 금액, 검색어 등)를 서블릿의 인스턴스 변수 에 저장하면, 
+
+여러 스레드가 같은 메모리 공간을 동시에 읽고 쓰면서 값이 덮어씌워지게 된다. 
+
+
+- **인스턴스 변수 (서블릿 필드):** JVM 힙 영역에 서블릿 객체와 함께 단 하나만 존재. 즉, 요청 스레드 A와 스레드 B가 **공유**하는 자원
+- 
+- **지역 변수 및 매개변수 (`request`, `response` 등):** 각 스레드의 스택 프레임마다 독립적으로 생성. 스레드 A의 지역 변수는 스레드 B와 **분리**.
+
+
+### 1. 잘못된 예시: 인스턴스 변수에 요청 데이터 저장
+
+```java
+@WebServlet("/greet")
+public class UnsafeGreetServlet extends HttpServlet{
+    // 모든 요청 스레드가 이 필드를 공유함
+    private String userName;
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException{
+        // 1. 스레드 A가 userName = "카리나"를 대입
+        this.userName = req.getParameter("name");
+
+        // 2. 그 사이 스레드 B가 들어와 userName = "장원영"으로 덮어씀
+        try {
+            Thread.sleep(2000); // 
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+
+        // 3. 스레드 A가 응답을 작성할 때 "카리나" 대신 "장원영"이 출력될 수 있음
+        resp.setContentType("text/plain; charset=UTF-8");
+        resp.getWriter().write("안녕하세요, " + this.userName + "님!");
+    }
+}
+```
+
+#### 동시 요청 시나리오
+
+1. `10:00:00.000` — 사용자 A(`?name=카리나`) 요청 도착 → 스레드 A가 `this.userName = "카리나"` 저장 후 2000ms 대기 진입.
+2. `10:00:00.010` — 사용자 B(`?name=장원영`) 요청 도착 → 스레드 B가 `this.userName = "장원영"`으로 덮어씀.
+3. `10:00:00.100` — 스레드 A가 깨어나 `this.userName`을 읽음 → "안녕하세요, 장원영님!"이 사용자 A에게 출력될 수 있음. 
+
+
+### 2. 올바른 예시: 지역 변수와 요청/세션 스코프 활용
+
+요청마다 달라지는 값은 **메서드 내부 지역 변수**로만 다루거나, 
+유지 범위가 필요하면 `HttpServletRequest` 속성  또는 `HttpSession`을 사용한다. 
+
+```java
+@WebServlet("/greet")
+public class SafeGreetServlet extends HttpServlet{
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException{
+        // 안전: 각 스레드의 호출 스택에 독립적으로 할당됨
+        String userName = req.getParameter("name");
+
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+
+        resp.setContentType("text/plain; charset=UTF-8");
+        resp.getWriter().write("안녕하세요, " + userName + "님!");
+    }
+}
+```
+
+## 3. 서블릿 필드에 무엇을 두고, 무엇을 두면 안 될까?
+
+| **구분** | **저장 위치** | **서블릿 인스턴스 변수 사용 가능 여부** |
+| --- | --- | --- |
+| **요청 파라미터/본문 값** (`name`, `amount` 등) | 지역 변수 또는 `request` | **금지** — 요청마다 값이 달라짐 |
+| **로그인 사용자 세션 정보** | `HttpSession` (또는 보안 컨텍스트) | **금지** — 사용자·세션마다 다름 |
+| 무상태  헬퍼/서비스 빈 | 인스턴스 변수 가능 | **주의 후 가능** — 내부에 변경 가능한 상태 가 없어야 함 |
+| **불변 설정값/상수** (`final`, 읽기 전용 설정) | `final` 필드 또는 `ServletContext` | **가능** — 초기화 이후 값이 바뀌지 않음 |
+
+
+## 4. 서블릿 컨테이너 하나에 모든 요청을 처리
+
+**장점**
+• **메모리 효율성:** 요청이 수천 건 들어와도 서블릿 객체를 요청마다 새로 만들지 않으므로 힙 메모리 사용량을 낮게 유지
+• **초기화 비용 절감:** `init()`에서 무거운 작업(설정 파일 파싱, 외부 리소스 연결, 캐시 로딩 등)을 한 번만 수행하고 이후 요청에서 재사용
+• **객체 생성·가비지 컬렉션(GC) 부담 감소:** 짧은 수명의 객체를 반복 생성·소멸하지 않아 GC 빈도를 줄이는 데 유리
+
+**단점**
+• **동시성 이슈(경쟁 상태·데이터 오염):** 요청별 상태값을 서블릿 필드에 두면 여러 스레드가 동시에 읽고 쓰면서 다른 요청의 값이 덮어씌워지거나 섞일 수 있음
+• **동기화(`synchronized`) 시 성능 병목:** 필드 보호를 위해 `synchronized` 블록을 남발하면 요청들이 순차 대기하면서 동시 처리 성능과 확장성이 떨어짐
+• **무상태(Stateless) 설계 규율 필요:** 필드를 두더라도 불변(`final`) 값이나 스레드 안전한 공유 자원만 다루도록 설계해야 하므로, 상태 관리 경계(`지역 변수`, `HttpServletRequest`, `HttpSession`)를 명확히 구분할 필요성
+
+
+## 5. 마무리
+
+1. 서블릿 컨테이너는 하나의 JVM 프로세스 내 여러 스레드를 활용하여 다수의 HTTP 요청을 동시에 처리한다.
+2. 서블릿 객체는 최초 요청 시 생성된 이후 재사용되며, 여러 스레드가 동일한 서블릿 객체의 `service()`, `doGet()`, `doPost()` 메서드를 동시에 호출할 수 있다.
+3. 서블릿의 인스턴스 변수나 static 변수처럼 여러 스레드가 공유하는 데이터는 동시성 문제를 고려해야 한다.
+   
