@@ -274,4 +274,127 @@ public class SafeGreetServlet extends HttpServlet{
 1. 서블릿 컨테이너는 하나의 JVM 프로세스 내 여러 스레드를 활용하여 다수의 HTTP 요청을 동시에 처리한다.
 2. 서블릿 객체는 최초 요청 시 생성된 이후 재사용되며, 여러 스레드가 동일한 서블릿 객체의 `service()`, `doGet()`, `doPost()` 메서드를 동시에 호출할 수 있다.
 3. 서블릿의 인스턴스 변수나 static 변수처럼 여러 스레드가 공유하는 데이터는 동시성 문제를 고려해야 한다.
+
+참고자료!
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="100%" height="auto" style="background-color:#1a1b26; font-family:-apple-system,BlinkMacSystemFont,&#39;Segoe UI&#39;,Roboto,sans-serif;">
+  <defs>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7dcfff" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9ece6a" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e0af68" />
+    </marker>
+  </defs>
+
+  
+  <text x="28" y="34" fill="#c0caf5" font-size="18" font-weight="700">JVM 및 Tomcat 기반 웹 요청 처리 계층 구조</text>
+  <text x="28" y="54" fill="#a9b1d6" font-size="12">운영체제 자원 할당부터 HTTP 요청 스레드의 서블릿 실행 흐름까지</text>
+
+  
+  <rect x="24" y="72" width="912" height="486" rx="10" fill="#16161e" stroke="#414868" stroke-width="2" />
+  <rect x="40" y="60" width="235" height="24" rx="4" fill="#1a1b26" stroke="#7aa2f7" stroke-width="1.5" />
+  <text x="157" y="76" fill="#7aa2f7" font-size="12" font-weight="700" text-anchor="middle">운영체제 (OS): 프로세스·스레드 스케줄링</text>
+
+  
+  <rect x="48" y="104" width="240" height="430" rx="8" fill="#1a1b26" stroke="#565f89" stroke-width="1.5" />
+  <text x="168" y="128" fill="#c0caf5" font-size="14" font-weight="700" text-anchor="middle">OS 커널 및 자원 관리</text>
+  <line x1="64" y1="140" x2="272" y2="140" stroke="#292e42" stroke-width="1.5" />
+
+  <rect x="64" y="156" width="208" height="72" rx="6" fill="#24283b" stroke="#7aa2f7" stroke-width="1" />
+  <text x="168" y="178" fill="#7aa2f7" font-size="12" font-weight="700" text-anchor="middle">프로세스 격리 및 메모리</text>
+  <text x="168" y="196" fill="#a9b1d6" font-size="11" text-anchor="middle">독립 가상 주소 공간 할당</text>
+  <text x="168" y="212" fill="#a9b1d6" font-size="11" text-anchor="middle">파일 디스크립터 · 소켓 관리</text>
+
+  <rect x="64" y="244" width="208" height="82" rx="6" fill="#24283b" stroke="#9ece6a" stroke-width="1" />
+  <text x="168" y="266" fill="#9ece6a" font-size="12" font-weight="700" text-anchor="middle">CPU 스케줄링 (스레드)</text>
+  <text x="168" y="284" fill="#a9b1d6" font-size="11" text-anchor="middle">OS 커널 스레드와 1:1 매핑</text>
+  <text x="168" y="300" fill="#a9b1d6" font-size="11" text-anchor="middle">타임 슬라이스 배분 및 문맥 교환</text>
+  <text x="168" y="316" fill="#7dcfff" font-size="10.5" text-anchor="middle">(Context Switching)</text>
+
+  <rect x="64" y="342" width="208" height="174" rx="6" fill="#1f2335" stroke="#414868" stroke-width="1" />
+  <text x="168" y="364" fill="#c0caf5" font-size="12" font-weight="700" text-anchor="middle">핵심 관계 요약</text>
+  <text x="76" y="388" fill="#a9b1d6" font-size="11">• OS가 JVM을 단일 프로세스로 실행</text>
+  <text x="76" y="410" fill="#a9b1d6" font-size="11">• JVM 내부 스레드는 프로세스</text>
+  <text x="86" y="426" fill="#a9b1d6" font-size="11">메모리(Heap/Method) 공유</text>
+  <text x="76" y="448" fill="#a9b1d6" font-size="11">• 각 스레드는 독립 Call Stack 보유</text>
+  <text x="76" y="470" fill="#a9b1d6" font-size="11">• I/O 대기 시 OS가 다른 스레드에</text>
+  <text x="86" y="486" fill="#a9b1d6" font-size="11">CPU 코어 할당</text>
+
+  
+  <rect x="312" y="104" width="600" height="430" rx="8" fill="#1a1b26" stroke="#bb9af7" stroke-width="1.8" />
+  <rect x="328" y="92" width="240" height="24" rx="4" fill="#24283b" stroke="#bb9af7" stroke-width="1.5" />
+  <text x="448" y="108" fill="#bb9af7" font-size="12" font-weight="700" text-anchor="middle">JVM 프로세스 (java 실행 인스턴스)</text>
+
+  
+  <rect x="332" y="132" width="266" height="84" rx="6" fill="#24283b" stroke="#565f89" stroke-width="1" />
+  <text x="465" y="152" fill="#c0caf5" font-size="12" font-weight="700" text-anchor="middle">JVM 공유 메모리 영역</text>
+  <text x="346" y="172" fill="#a9b1d6" font-size="11">• Heap: 서블릿 인스턴스, 객체 저장 (공유)</text>
+  <text x="346" y="190" fill="#a9b1d6" font-size="11">• Method Area(Metaspace): 클래스 메타데이터</text>
+  <text x="346" y="208" fill="#a9b1d6" font-size="11">• GC(가비지 컬렉터): Heap 객체 회수</text>
+
+  
+  <rect x="614" y="132" width="282" height="84" rx="6" fill="#24283b" stroke="#9ece6a" stroke-width="1.2" />
+  <text x="755" y="152" fill="#9ece6a" font-size="12" font-weight="700" text-anchor="middle">Tomcat Executor (스레드 풀)</text>
+  <text x="628" y="172" fill="#a9b1d6" font-size="11">• 요청마다 스레드를 매번 생성하지 않고 재사용</text>
+  <text x="628" y="190" fill="#a9b1d6" font-size="11">• 동시 접속 제어 (maxThreads 제한)</text>
+  <text x="628" y="208" fill="#7dcfff" font-size="11">• 워커 스레드(http-nio-*-exec-N) 할당</text>
+
+  
+  <rect x="332" y="232" width="564" height="284" rx="8" fill="#16161e" stroke="#e0af68" stroke-width="1.8" />
+  <text x="350" y="254" fill="#e0af68" font-size="13" font-weight="700">Tomcat (웹 서버 커넥터 + 서블릿 컨테이너)</text>
+  <text x="880" y="254" fill="#a9b1d6" font-size="11" text-anchor="end">JVM 위에서 구동</text>
+
+  
+  <rect x="350" y="270" width="215" height="92" rx="6" fill="#24283b" stroke="#7dcfff" stroke-width="1.2" />
+  <text x="457" y="290" fill="#7dcfff" font-size="12" font-weight="700" text-anchor="middle">Connector (프로토콜 수신)</text>
+  <text x="364" y="310" fill="#a9b1d6" font-size="11">• TCP 소켓 연결 수락 및 HTTP 파싱</text>
+  <text x="364" y="328" fill="#a9b1d6" font-size="11">• 요청을 스레드 풀의 스레드에 인계</text>
+  <text x="364" y="346" fill="#a9b1d6" font-size="11">• HttpServletRequest / Response 생성</text>
+
+  
+  <rect x="595" y="270" width="283" height="228" rx="6" fill="#1f2335" stroke="#e0af68" stroke-width="1.2" />
+  <text x="736" y="290" fill="#e0af68" font-size="12" font-weight="700" text-anchor="middle">Servlet Container (생명주기 · URL 매핑)</text>
+
+  <rect x="611" y="304" width="251" height="58" rx="5" fill="#24283b" stroke="#bb9af7" stroke-width="1.2" />
+  <text x="736" y="323" fill="#bb9af7" font-size="11.5" font-weight="700" text-anchor="middle">서블릿 객체 A (/api/orders)</text>
+  <text x="736" y="341" fill="#a9b1d6" font-size="10.5" text-anchor="middle">기본 싱글톤(1개 인스턴스) · service()/doGet()</text>
+  <text x="736" y="355" fill="#7dcfff" font-size="10" text-anchor="middle">인스턴스 필드 동시 접근 시 Race Condition 주의</text>
+
+  <rect x="611" y="372" width="251" height="54" rx="5" fill="#24283b" stroke="#bb9af7" stroke-width="1.2" />
+  <text x="736" y="391" fill="#bb9af7" font-size="11.5" font-weight="700" text-anchor="middle">서블릿 객체 B (/api/users)</text>
+  <text x="736" y="409" fill="#a9b1d6" font-size="10.5" text-anchor="middle">URL 패턴 매핑에 따라 해당 서블릿 메서드 호출</text>
+
+  <rect x="611" y="436" width="251" height="48" rx="5" fill="#1a1b26" stroke="#565f89" stroke-width="1" />
+  <text x="736" y="455" fill="#c0caf5" font-size="11" font-weight="700" text-anchor="middle">서블릿 생명주기 관리</text>
+  <text x="736" y="472" fill="#a9b1d6" font-size="10" text-anchor="middle">init() 초기화 → service() 요청 처리 → destroy()</text>
+
+  
+  <rect x="350" y="382" width="215" height="116" rx="6" fill="#24283b" stroke="#9ece6a" stroke-width="1.2" />
+  <text x="457" y="402" fill="#9ece6a" font-size="12" font-weight="700" text-anchor="middle">스레드 실행 흐름</text>
+  <text x="364" y="422" fill="#a9b1d6" font-size="10.5">1. 스레드 할당 및 Call Stack 확보</text>
+  <text x="364" y="440" fill="#a9b1d6" font-size="10.5">2. 서블릿 메서드(doGet/doPost) 진입</text>
+  <text x="364" y="458" fill="#a9b1d6" font-size="10.5">3. 지역 변수·파라미터는 스레드별 격리</text>
+  <text x="364" y="476" fill="#a9b1d6" font-size="10.5">4. 응답 완료 후 스레드 풀로 반납</text>
+
+  
+  
+  <line x1="288" y1="296" x2="346" y2="296" stroke="#7dcfff" stroke-width="2" marker-end="url(#arrow-cyan)" />
+  <text x="317" y="288" fill="#7dcfff" font-size="10" font-weight="700" text-anchor="middle">HTTP</text>
+
+  
+  <line x1="755" y1="216" x2="755" y2="230" stroke="#9ece6a" stroke-width="1.5" />
+  <path d="M 614 174 L 580 174 L 580 410 L 569 410" fill="none" stroke="#9ece6a" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow-green)" />
+  <text x="580" y="166" fill="#9ece6a" font-size="10" text-anchor="middle">스레드 할당</text>
+
+  
+  <line x1="457" y1="362" x2="457" y2="378" stroke="#7dcfff" stroke-width="1.8" marker-end="url(#arrow-cyan)" />
+
+  
+  <line x1="565" y1="420" x2="607" y2="340" stroke="#e0af68" stroke-width="1.8" marker-end="url(#arrow-amber)" />
+  <text x="587" y="372" fill="#e0af68" font-size="10" font-weight="700" text-anchor="middle">호출</text>
+</svg>
    
