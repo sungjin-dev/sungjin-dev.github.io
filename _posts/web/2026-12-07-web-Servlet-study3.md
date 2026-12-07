@@ -55,6 +55,7 @@ flowchart TB
             T1["Thread 1<br/>요청 A"]
             T2["Thread 2<br/>요청 B"]
             T3["Thread 3<br/>요청 C"]
+            T1 ~~~ T2 ~~~ T3
         end
 
         S1["HelloServlet 객체 1개<br/>동일한 객체를 세 스레드가 함께 사용"]
