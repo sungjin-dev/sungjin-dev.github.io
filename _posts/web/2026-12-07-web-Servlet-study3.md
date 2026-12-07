@@ -204,7 +204,7 @@ public class UnsafeGreetServlet extends HttpServlet{
 
         // 2. 그 사이 스레드 B가 들어와 userName = "장원영"으로 덮어씀
         try {
-            Thread.sleep(2000); // 
+            Thread.sleep(100); // 
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
@@ -218,7 +218,7 @@ public class UnsafeGreetServlet extends HttpServlet{
 
 #### 동시 요청 시나리오
 
-1. `10:00:00.000` — 사용자 A(`?name=카리나`) 요청 도착 → 스레드 A가 `this.userName = "카리나"` 저장 후 2000ms 대기 진입.
+1. `10:00:00.000` — 사용자 A(`?name=카리나`) 요청 도착 → 스레드 A가 `this.userName = "카리나"` 저장 후 100ms 대기 진입.
 2. `10:00:00.010` — 사용자 B(`?name=장원영`) 요청 도착 → 스레드 B가 `this.userName = "장원영"`으로 덮어씀.
 3. `10:00:00.100` — 스레드 A가 깨어나 `this.userName`을 읽음 → "안녕하세요, 장원영님!"이 사용자 A에게 출력될 수 있음. 
 
@@ -238,7 +238,7 @@ public class SafeGreetServlet extends HttpServlet{
         String userName = req.getParameter("name");
 
         try {
-            Thread.sleep(2000);
+            Thread.sleep(100);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
