@@ -187,6 +187,7 @@ public final class Html {
 
 **HTML escape**는 `<, >, &, ", '`처럼 HTML 내에서 특별한 뜻을 가진 문자를 `&lt;, &gt;, &amp;, &quot;, &apos;` 같은 HTML 엔티티로 바꾼다. 
 그래야 브라우저가 태그가 아닌 글자로 그대로 표시하기 떄문이다. 
+<br>
 **XSS공격**은 사용자의 브라우저를 통해 원치 않는 요청을 보내고 웹 애플리케이션에 의도치 않은 행동을 유발할 수 있으며, 이는 사이트 간 요청 위조(CSRF)까지 가능하다. 
 따라서 태그가 아닌 문자 그대로 나오게 만들어 태그 내 악의적인 스크립트를 주입하여 공격하는 행위를 막아내는 것이다. 
 
@@ -226,17 +227,17 @@ public class AppListener implements ServletContextListener{
 ### CHECK POINT
 
 1) `@WebListener` : 서블릿 컨테이너에게 이 클래스가 리스너라는 사실을 알려주는 어노테이션
-2) `ServletContextListener` : 서블릿 컨테이너가 제공하는 인터페이스
-   <br>
-  **주요 메서드** : 웹 애플리케이션의 생명주기에 맞춰 실행(사용자가 웹페이지에 접속할 때마다 실행X)
+2) `ServletContextListener` : 서블릿 컨테이너가 제공하는 인터페이스 <br>
+  **주요 메서드** : 웹 애플리케이션의 생명주기에 맞춰 실행(사용자가 웹페이지에 접속할 때마다 실행X)<br>
 
 | 메서드 | 실행 시점 |
 | --- | --- |
 | contextInitialized() | 웹 애플리케이션 시작 |
 | contextDestroyed() | 웹 애플리케이션 종료 |
-<br>
-3) **ServletContext ctx = event.getServletContext();** : 여기서 event란 서블릿 컨테이너에서 웹 애플리케이션의 생명주기(시작·종료)나 세션·속성 변화 같은 '이벤트'가 발생했을 때, 리스너(Listener) 메서드에 자동으로 넘겨주는 이벤트 객체를 말하는데, 이벤트 발생 시 그 공용객체를 꺼내 ctx에 참조값을 넣는다.<br><br>
-4) `ctx.getInitParameter("uploadDir")` : `web.xml` 등에 설정된 초기화 파라미터 값을 가져온다.<br>
+
+3) **ServletContext ctx = event.getServletContext();** <br>
+   -> 여기서 event란 서블릿 컨테이너에서 웹 애플리케이션의 생명주기(시작·종료)나 세션·속성 변화 같은 '이벤트'가 발생했을 때, 리스너(Listener) 메서드에 자동으로 넘겨주는 이벤트 객체를 말하는데, 이벤트 발생 시 그 공용객체를 꺼내 ctx에 참조값을 넣는다.<br><br>
+5) `ctx.getInitParameter("uploadDir")` : `web.xml` 등에 설정된 초기화 파라미터 값을 가져온다.<br>
    
    ```xml
    <context-param>
