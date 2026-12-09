@@ -396,7 +396,7 @@ public class UploadedFile {
 ```
 
 이 클래스는 파일 하나의 정보를 담는 **데이터 객체**이다. 
-<br>
+<br><br>
 예를 들어 우리가 `report.pdf`를 업로드했다고 가정해 보자.<br>
 
 | 필드 | 저장되는 정보 |
@@ -406,8 +406,9 @@ public class UploadedFile {
 | title | 파일 제목 |
 | size | 파일 크기 |
 
+<br><br>
 업로드할 때마다 다음과 같은 객체를 하나씩 생성하게 된다.<br>
-<br>
+
 
 ```java
 UploadedFile file = new UploadedFile(
@@ -417,7 +418,7 @@ UploadedFile file = new UploadedFile(
     102400L
 );
 ```
-<br>
+
 
 그리고 이를 **FileStore**에 전달하게 되고, 이를 배열 첫번째 자리에 넣고 이를 **files**가 참조하는 구조다. 
 <br>
@@ -427,6 +428,8 @@ UploadedFile file = new UploadedFile(
 <br>
 Maven프로젝트 clean, compile, package과정을 정상적으로 완료한 후 `.war`파일을 tomcat webapps폴더 안에 복사해서 넣은 후
 <br>
+
+
 서버를 실행하고<br> 
 <br>
 `http://127.0.0.1:8080/day08/upload` 이 URL주소를 치고 들어가면 다음과 같은 화면이 렌더링된다.<br> 
