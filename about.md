@@ -25,7 +25,7 @@ header:
 <span class="cmt"># ── 기술 · 학습 · 자격증 ──────────────────────</span>
 <span class="prompt">$</span> <span class="cmd">ls skills/</span>
 <span class="out">Python/   Java/    SQL/   JavaScript/   Git/</span>
-<span class="out"> 정보처리기사, SQLD </span>
+<span class="out"> 정보처리기사, SQLD 취득 </span>
 <span class="prompt">$</span> <span class="cmd">cat learning.log</span>
 <span class="cmt"># ── 연락처 ───────────────────────────</span>
 <span class="prompt">$</span> <span class="cmd">cat contact.txt</span>
