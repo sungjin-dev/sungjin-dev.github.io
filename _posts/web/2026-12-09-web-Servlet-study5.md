@@ -317,14 +317,18 @@ public class FileStore {
 <br>
 FileStore 객체 안에 UploadedFile 객체들을 여러 개 저장하는 구조가 생성된다. 
 <br>
+
 `private final List<UploadedFile> files = new CopyOnWriteArrayList<>();`
 <br>
-일반적인 ArrayList와 달리 CopyOnWriteArrayList는 내부 배열을 복사해서 새로운 배열을 만들고 이를 참조하는 방식이다.  
+
+일반적인 ArrayList와 달리 **CopyOnWriteArrayList**는 내부 배열을 복사해서 새로운 배열을 만들고 이를 참조하는 방식이다.  
 <br>
-예를 들면 [A] -> [A,B] 이 과정이 이루어질 때 파이썬과는 달리 자바의 배열은 생성된 이후 크기를 변경할 수 없다. 
+
+예를 들면 [A] -> [A,B] 이 과정이 이루어질 때 파이썬과는 달리 **자바의 배열은 생성된 이후 크기를 변경할 수 없다.** 
 <br>
 따라서 새로 내부배열을 복사해서 새로운 주소에 배열이 생성될테고, 그 배열의 주소를 참조하는거다. 
 <br>
+
 즉 files의 객체는 그대로 존재하지만, 그 객체가 참조하는 배열의 주소는 계속 변경된다는 말이다.
 <br>
 `CopyOnWriteArrayList`는 어떻게 보면 귀찮은 여러 작업을 수행해주는 고마운 아이다. 안정성도 제고될테니 말이다.  
