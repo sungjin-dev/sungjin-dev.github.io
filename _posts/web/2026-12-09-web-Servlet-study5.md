@@ -148,12 +148,17 @@ public class UploadServlet extends HttpServlet{
 1) `@MultipartConfig`<br>
    ->   서블릿은 **@MultipartConfig**가 있어야 `request.getPart()`로 파일을 받음<br>
    ->  maxFileSize : 개별 파일 최대 용량 2MB, maxRequestSize : 업로드된 모든 파일 합계 + 일반 폼 텍스트/필드 데이터 최대 5MB<br>
+   <br>
 2) `method="post"` 을 쓴다. **doPost()** 메서드 사용!<br>
+<br>
 3) `Part part;` : Part객체는 웹 폼에서 `<form enctype="multipart/form-data">` 방식으로 데이터를 보내면, 요청 본문이 여러 개의 파트(multipart)로 나뉘어 서버로 전달.<br>
    Part는 이 조각 하나하나의 **헤더 정보**, **파일 이름**, **크기**, **데이터 스트림에 접근**할 수 있도록 도와줌<br>
    `getInputStream()`을 통해 업로드된 이미지의 실제 바이너리 데이터를 읽을 수 있게 됨.<br>
+   <br>
 4) `enctype=\"multipart/form-data` : HTML 본문 데이터를 전송할 때, 일반 텍스트와 파일 등의 데이터를 각각 분리된 파트(Part)로 구성하여 전송하는 인코딩 방식<br>
+<br>
 5) input type="file" : input 태그의 type은 'file'이다. 주의하도록 하자.<br>
+<br>
 6) Html.escape(msg) -> XSS(크로스사이트 스크립팅) 공격을 방지하기 위한 수단. 다음 코드를 통해 자세하게 알아보자!<br>
 
 
