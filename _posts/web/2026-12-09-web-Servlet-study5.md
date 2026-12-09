@@ -1,6 +1,6 @@
 ---
 title: "[Web]웹브라우저에 파일 업로드하기"
-excerpt: "파일 업로드와 multipart"
+excerpt: "실습을 통한 모의 구현 및 구동원리 파악하기"
 categories: web
 tags:
   - JDK
@@ -13,7 +13,7 @@ tags:
   - 서블릿 객체
   - WebServlet
   - enctype
-  - @MultipartConfig
+  - MultipartConfig
   - maxFileSize
   - maxRequestSize
   - 데이터 스트림
@@ -364,6 +364,7 @@ flowchart TD
 
 그렇다면 이번에는 `files`가 참조하는 배열에는 어떤 값들이 들어가는지 알아보자. 
 
+## 5. UploadedFile
 
 ```java
 public class UploadedFile {
@@ -410,6 +411,7 @@ UploadedFile file = new UploadedFile(
 
 
 그리고 이를 **FileStore**에 전달하게 되고, 이를 배열 첫번째 자리에 넣고 이를 **files**가 참조하는 구조다. 
+
 
 ## 6. 결과물
 
