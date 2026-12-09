@@ -26,8 +26,7 @@ toc_sticky: true
 ---
 
 
-파일을 보내는 폼은 method="post" 와 enctype="multipart/form-data" 를 씁니다. 본문이 여러 파트로 나뉘어 오
-고, 서블릿은 @MultipartConfig 가 있어야 request.getPart() 로 파일을 받습니다.
+이번에는 웹 브라우저에 파일 업로드하는 방법에 대해서 알아보자. 
 
 
 ## 1. 이미지 업로드 — UploadServlet
