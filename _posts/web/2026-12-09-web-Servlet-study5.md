@@ -149,16 +149,12 @@ public class UploadServlet extends HttpServlet{
    ->   서블릿은 **@MultipartConfig**가 있어야 `request.getPart()`로 파일을 받음<br>
    ->  maxFileSize : 개별 파일 최대 용량 2MB, maxRequestSize : 업로드된 모든 파일 합계 + 일반 폼 텍스트/필드 데이터 최대 5MB<br>
    <br>
-2) `method="post"` 을 쓴다. **doPost()** 메서드 사용!<br>
-<br>
+2) `method="post"` 을 쓴다. **doPost()** 메서드 사용!<br><br>
 3) `Part part;` : Part객체는 웹 폼에서 `<form enctype="multipart/form-data">` 방식으로 데이터를 보내면, 요청 본문이 여러 개의 파트(multipart)로 나뉘어 서버로 전달.<br>
    Part는 이 조각 하나하나의 **헤더 정보**, **파일 이름**, **크기**, **데이터 스트림에 접근**할 수 있도록 도와줌<br>
-   `getInputStream()`을 통해 업로드된 이미지의 실제 바이너리 데이터를 읽을 수 있게 됨.<br>
-   <br>
-4) `enctype=\"multipart/form-data` : HTML 본문 데이터를 전송할 때, 일반 텍스트와 파일 등의 데이터를 각각 분리된 파트(Part)로 구성하여 전송하는 인코딩 방식<br>
-<br>
-5) input type="file" : input 태그의 type은 'file'이다. 주의하도록 하자.<br>
-<br>
+   `getInputStream()`을 통해 업로드된 이미지의 실제 바이너리 데이터를 읽을 수 있게 됨.<br><br>
+4) `enctype=\"multipart/form-data` : HTML 본문 데이터를 전송할 때, 일반 텍스트와 파일 등의 데이터를 각각 분리된 파트(Part)로 구성하여 전송하는 인코딩 방식<br<br>
+5) input type="file" : input 태그의 type은 'file'이다. 주의하도록 하자.<br><br>
 6) Html.escape(msg) -> XSS(크로스사이트 스크립팅) 공격을 방지하기 위한 수단. 다음 코드를 통해 자세하게 알아보자!<br>
 
 
@@ -231,16 +227,16 @@ public class AppListener implements ServletContextListener{
 
 1) `@WebListener` : 서블릿 컨테이너에게 이 클래스가 리스너라는 사실을 알려주는 어노테이션
 2) `ServletContextListener` : 서블릿 컨테이너가 제공하는 인터페이스
+   <br>
   **주요 메서드** : 웹 애플리케이션의 생명주기에 맞춰 실행(사용자가 웹페이지에 접속할 때마다 실행X)
 
 | 메서드 | 실행 시점 |
 | --- | --- |
 | contextInitialized() | 웹 애플리케이션 시작 |
 | contextDestroyed() | 웹 애플리케이션 종료 |
-
-3) **ServletContext ctx = event.getServletContext();** : 여기서 event란 서블릿 컨테이너에서 웹 애플리케이션의 생명주기(시작·종료)나 세션·속성 변화 같은 '이벤트'가
-  발생했을 때, 리스너(Listener) 메서드에 자동으로 넘겨주는 이벤트 객체를 말하는데, 이벤트 발생 시 그 공용객체를 꺼내 ctx에 참조값을 넣는다.
-4) `ctx.getInitParameter("uploadDir")` : `web.xml` 등에 설정된 초기화 파라미터 값을 가져온다.
+<br>
+3) **ServletContext ctx = event.getServletContext();** : 여기서 event란 서블릿 컨테이너에서 웹 애플리케이션의 생명주기(시작·종료)나 세션·속성 변화 같은 '이벤트'가 발생했을 때, 리스너(Listener) 메서드에 자동으로 넘겨주는 이벤트 객체를 말하는데, 이벤트 발생 시 그 공용객체를 꺼내 ctx에 참조값을 넣는다.<br><br>
+4) `ctx.getInitParameter("uploadDir")` : `web.xml` 등에 설정된 초기화 파라미터 값을 가져온다.<br>
    
    ```xml
    <context-param>
@@ -250,27 +246,28 @@ public class AppListener implements ServletContextListener{
    ```  
  문자열 `"C:/uploads"`으로 전환된다. `context-param`은 Python에서 **config.py**로 상수들을 모아놓고 관리하는 느낌이랑 유사하다. 
 
-**여기서 이 부분에서 핵심은 초기화다!** 
+**여기서 이 부분에서 핵심은 초기화다!** <br>
 
 ```
 ctx.setAttribute("fileStore", new FileStore(dir));
 ```
+<br>
 
-**애플리케이션이 시작될 때(이벤트 발생) FileStore객체를 생성하고 ServletContext에 등록한다.** 
-FileStore객체 또한 당연히 공용객체이므로 여러 서블릿에서 공유하며 사용하게 된다. 
-
-고로 AppListener는 이 FileStore 객체를 애플리케이션 전체에서 공유하도록 등록하는 역할을 수행한다고 볼 수 있다. 
-
-참고로 자바스크립트의 `Event Listener`의 경우 **브라우저가** 사용자 행동이나 DOM 관련 이벤트를 발생시키는데 반해, 
-`AppListener`는 Servlet Container(Tomcat)가 생명주기 이벤트를 발생시킨다. 주체가 다르다는 점도 알아 두자. 
+**애플리케이션이 시작될 때(이벤트 발생) FileStore객체를 생성하고 ServletContext에 등록한다.** <br>
+FileStore객체 또한 당연히 공용객체이므로 여러 서블릿에서 공유하며 사용하게 된다.<br> 
+<br>
+고로 AppListener는 이 FileStore 객체를 애플리케이션 전체에서 공유하도록 등록하는 역할을 수행한다고 볼 수 있다.<br> 
+<br>
+참고로 자바스크립트의 `Event Listener`의 경우 **브라우저가** 사용자 행동이나 DOM 관련 이벤트를 발생시키는데 반해,<br> 
+`AppListener`는 Servlet Container(Tomcat)가 생명주기 이벤트를 발생시킨다. 주체가 다르다는 점도 알아 두자.<br> 
 
 **정리해보면 다음과 같다.**
-
-1. new FileStore(dir)로 FileStore 객체 생성
-2. 생성자의 매개변수 dir에 업로드 경로 전달
-3. FileStore 내부의 this.dir에 경로 저장
-4. 생성된 FileStore 객체를 ServletContext에 "fileStore"라는 키로 등록
-
+<br>
+1. new FileStore(dir)로 FileStore 객체 생성<br>
+2. 생성자의 매개변수 dir에 업로드 경로 전달<br>
+3. FileStore 내부의 this.dir에 경로 저장<br>
+4. 생성된 FileStore 객체를 ServletContext에 "fileStore"라는 키로 등록<br>
+<br>
 이제 FileStore를 알아보자. 
 
 
@@ -316,24 +313,24 @@ public class FileStore {
        
 } 
 ```   
-
+<br>
 FileStore 객체 안에 UploadedFile 객체들을 여러 개 저장하는 구조가 생성된다. 
-
+<br>
 `private final List<UploadedFile> files = new CopyOnWriteArrayList<>();`
-
+<br>
 일반적인 ArrayList와 달리 CopyOnWriteArrayList는 내부 배열을 복사해서 새로운 배열을 만들고 이를 참조하는 방식이다.  
-
+<br>
 예를 들면 [A] -> [A,B] 이 과정이 이루어질 때 파이썬과는 달리 자바의 배열은 생성된 이후 크기를 변경할 수 없다. 
-
+<br>
 따라서 새로 내부배열을 복사해서 새로운 주소에 배열이 생성될테고, 그 배열의 주소를 참조하는거다. 
-
+<br>
 즉 files의 객체는 그대로 존재하지만, 그 객체가 참조하는 배열의 주소는 계속 변경된다는 말이다.
-
+<br>
 `CopyOnWriteArrayList`는 어떻게 보면 귀찮은 여러 작업을 수행해주는 고마운 아이다. 안정성도 제고될테니 말이다.  
-
+<br>
 
 또한 final이 붙어 있어 files가 가리키는 List 객체 참조를 다른 객체로 바꿀 수 없다. 
-
+<br>
 
 **참고!**
 
@@ -369,7 +366,7 @@ flowchart LR
 ```
 
 `files.add(0, f);`을 통해 계속 새로운 객체들은 매번 배열 **첫번째 자리**에 들어오게 된다. 
-
+<br>
 그렇다면 이번에는 `files`가 참조하는 배열에는 어떤 값들이 들어가는지 알아보자. 
 
 ## 5. UploadedFile
@@ -398,8 +395,9 @@ public class UploadedFile {
 ```
 
 이 클래스는 파일 하나의 정보를 담는 **데이터 객체**이다. 
-
+<br>
 예를 들어 우리가 `report.pdf`를 업로드했다고 가정해 보자.
+<br>
 
 | 필드 | 저장되는 정보 |
 | --- | --- |
@@ -407,9 +405,9 @@ public class UploadedFile {
 | originalName | 사용자가 업로드한 원본 파일명 |
 | title | 파일 제목 |
 | size | 파일 크기 |
-
+<br>
 업로드할 때마다 다음과 같은 객체를 하나씩 생성하게 된다.
-
+<br>
 UploadedFile file = new UploadedFile(
     "a82f31.pdf",
     "report.pdf",
@@ -417,26 +415,29 @@ UploadedFile file = new UploadedFile(
     102400L
 );
 
+<br>
 
 그리고 이를 **FileStore**에 전달하게 되고, 이를 배열 첫번째 자리에 넣고 이를 **files**가 참조하는 구조다. 
-
+<br>
 
 ## 6. 결과물
 
+<br>
 Maven프로젝트 clean, compile, package과정을 정상적으로 완료한 후 `.war`파일을 tomcat webapps폴더 안에 복사해서 넣은 후
-
+<br>
 서버를 실행하고 
-
+<br>
 `http://127.0.0.1:8080/day08/upload` 이 URL주소를 치고 들어가면 다음과 같은 화면이 렌더링된다. 
-
+<br>
 <img width="456" height="244" alt="image" src="https://github.com/user-attachments/assets/16b261b8-989f-4f21-bfa2-c0cd73acee81" />
-
+<br>
 이런식으로 내 로컬 pc에 저장된다. 파일명은 UUID다. 
+<br>
 <img width="338" height="229" alt="image" src="https://github.com/user-attachments/assets/56cbbd68-7c47-4bb7-9c21-bb74f674f326" />
-
+<br>
 
 지금은 uploadDir의 파일경로를 `C:/web100/uploads`로 변경한 상태다. 
-
+<br>
 **즉. web.xml의 context-param태그의 param-value를 변경**
 
 
