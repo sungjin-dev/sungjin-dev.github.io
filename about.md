@@ -14,14 +14,14 @@ header:
   </div>
   <pre class="about-terminal__body"><span class="cmt"># ── 소개 ─────────────────────────────</span>
 <span class="prompt">$</span> <span class="cmd">whoami</span>
-<span class="out">박성진 (SungJin Park) — 인문학·사회과학적 소양을 갖춘 개발자 </span>
+<span class="out">박성진 (SungJin Park) — 인문학·사회과학적 소양을 갖춘 개발자 희망</span>
 <span class="prompt">$</span> <span class="cmd">cat profile.txt</span>
 <span class="out">"선명한 기억보다 희미한 기록이 낫다"
 경제학에서 개발로 방향을 바꿔, 기초부터 구조로 쌓아가는 중입니다.
 동작하는 코드보다 '왜 동작하는지'를 먼저 파는 것을 좋아합니다.</span>
 <span class="cmt"># ── 학력 · 교육 ──────────────────────</span>
 <span class="prompt">$</span> <span class="cmd">cat education.txt</span>
-<span class="out">성균관대학교 경제학과 (졸업)
+<span class="out">성균관대학교 경제학과 (졸업) - 취업준비중
 <span class="cmt"># ── 기술 · 학습 · 자격증 ──────────────────────</span>
 <span class="prompt">$</span> <span class="cmd">ls skills/</span>
 <span class="out">Python/   Java/    SQL/   JavaScript/   Git/</span>
