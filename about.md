@@ -14,7 +14,7 @@ header:
   </div>
   <pre class="about-terminal__body"><span class="cmt"># ── 소개 ─────────────────────────────</span>
 <span class="prompt">$</span> <span class="cmd">whoami</span>
-<span class="out">박성진 (SungJin Park) — 인문학, 사회과학 소양을 갖춘 개발자 </span>
+<span class="out">박성진 (SungJin Park) — 인문학·사회과학적 소양을 갖춘 개발자 </span>
 <span class="prompt">$</span> <span class="cmd">cat profile.txt</span>
 <span class="out">"선명한 기억보다 희미한 기록이 낫다"
 경제학에서 개발로 방향을 바꿔, 기초부터 구조로 쌓아가는 중입니다.
