@@ -334,12 +334,13 @@ FileStore 객체 안에 UploadedFile 객체들을 여러 개 저장하는 구조
 **참고!**
 
 ```mermaid
-flowchart TD
+flowchart LR
     subgraph SC["ServletContext"]
         ATTR["속성 키: #quot;fileStore#quot;"]
     end
 
     subgraph FS["FileStore 객체"]
+        direction TB
         DIR["필드: dir"]
         FILES["필드: files"]
     end
@@ -347,17 +348,20 @@ flowchart TD
     PATH["Path 객체"]
 
     subgraph COW["CopyOnWriteArrayList 객체"]
-        direction LR
+        direction TB
         ARR_TITLE["내부 배열"]
-        UF_A["UploadedFile A"]
-        UF_B["UploadedFile B"]
-        UF_C["UploadedFile C"]
+        subgraph ITEMS["요소 목록"]
+            direction LR
+            UF_A["UploadedFile A"]
+            UF_B["UploadedFile B"]
+            UF_C["UploadedFile C"]
+        end
     end
 
     ATTR -->|"FileStore 객체 참조"| FS
     DIR -->|"Path 객체 참조"| PATH
     FILES -->|"CopyOnWriteArrayList 객체 참조"| COW
-    ARR_TITLE --- UF_A --- UF_B --- UF_C
+    ARR_TITLE --> ITEMS
 ```
 
 `files.add(0, f);`을 통해 계속 새로운 객체들은 매번 배열 **첫번째 자리**에 들어오게 된다. 
