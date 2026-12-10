@@ -1,6 +1,6 @@
 ---
 title: "[Web]JSP, 편리하게 동적 웹 페이지를 만드는 기술"
-excerpt: "단 JSP에서 기본 패키지의 클래스를 사용하지 말 것!"
+excerpt: "JSP 관한 기본개념 파악하기"
 categories: web
 tags:
   - JDK
