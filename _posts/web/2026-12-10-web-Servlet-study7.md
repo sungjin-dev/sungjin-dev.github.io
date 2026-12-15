@@ -164,7 +164,7 @@ JSP는 `이름 있는 패키지(org.apache.jsp)`의 서블릿으로 변환되므
 
 여기서 핵심은 브라우저가 JSP에 직접 접근하는 게 아니라 **Servlet을 통해서만 화면에 접근하도록 설계**되었다는 점이다.  
 
-즉, WEB-INF안의 JSP는 URL주소로 직접 열 수 없으며 반드시 서블릿을 거쳐야한다.
+즉, WEB-INF안의 JSP는 URL주소로 직접 열 수 없으며 **반드시 서블릿을 거쳐야한다.**
 
 이는 **MVC 패턴 별 역할 분리와 JSP의 직접적인 접근 제한**이라 표현할 수 있다. 
 
@@ -175,15 +175,15 @@ JSP는 `이름 있는 패키지(org.apache.jsp)`의 서블릿으로 변환되므
 
 실습 방향은 다음과 같다. 
 
-1. 검색어를 입력해 필터 적용해보기.
+**1. 검색어를 입력해 필터 적용해보기.**
 
 `request.setAttribute("products", result) → getRequestDispatcher("/WEBINF/views/products.jsp").forward()`
 
-2. JSP는 `request.getAttribute("products")`로 데이터 목록을 꺼내 표를 렌더링한다. 
+**2. JSP는 `request.getAttribute("products")`로 데이터 목록을 꺼내 표를 렌더링한다.**
 
-3. `/war파일명/WEB-INF/views/products.jsp`과 같이 직접 URL로 요청하면 **404**가 튀어나오는데, 데이터 없이 화면만 출력되는걸 방지하는 거다.
+**3. `/war파일명/WEB-INF/views/products.jsp`과 같이 직접 URL로 요청하면 **404**가 튀어나오는데, 데이터 없이 화면만 출력되는걸 방지**
 
-4. JSP 안에서 다른 자원으로 넘기는 `<jsp:forward page="…"/>` 방법도 있지만, 최종 결정은 서블릿에서 하는 것이 원칙이다.
+**4. JSP 안에서 다른 자원으로 넘기는 `<jsp:forward page="…"/>` 방법도 있지만, 최종 결정은 서블릿에서 하는 것이 원칙**
 
 
 `ProductServlet`이 검색 결과를 request 속성에 담아 /WEB-INF/views/products.jsp로 **forward**하고, 
